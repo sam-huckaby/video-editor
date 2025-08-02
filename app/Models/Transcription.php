@@ -24,4 +24,9 @@ class Transcription extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function getVideoFilenameAttribute(): string
+    {
+        return basename($this->video_path);
+    }
 }

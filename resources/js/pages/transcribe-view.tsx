@@ -66,8 +66,8 @@ export default function TranscribeView({ transcription, videoUrl }: TranscribeVi
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`Transcription - ${transcription.original_filename}`} />
-            <div className="flex h-full flex-1 flex-col gap-6 rounded-xl p-6">
-                <div className="flex items-center justify-between">
+            <div className="flex h-[calc(100vh-2rem)] flex-col gap-6 rounded-xl p-6">
+                <div className="flex flex-shrink-0 items-center justify-between">
                     <div className="flex items-center space-x-4">
                         <Link
                             href="/transcribe"
@@ -97,21 +97,21 @@ export default function TranscribeView({ transcription, videoUrl }: TranscribeVi
                     </button>
                 </div>
 
-                <div className="flex flex-1 gap-6 overflow-hidden">
-                    {/* Video Player - Right Side */}
-                    <div className="flex w-1/2 flex-col">
-                        <h2 className="mb-4 text-lg font-medium text-gray-900 dark:text-gray-100">Video</h2>
-                        <div className="flex-1">
+                <div className="flex min-h-0 flex-1 gap-6">
+                    {/* Video Player - Left Side */}
+                    <div className="flex min-h-0 w-1/2 flex-col">
+                        <h2 className="mb-4 flex-shrink-0 text-lg font-medium text-gray-900 dark:text-gray-100">Video</h2>
+                        <div className="min-h-0 flex-1">
                             <VideoPlayer ref={videoPlayerRef} src={videoUrl} className="h-full w-full" onTimeUpdate={handleTimeUpdate} />
                         </div>
                     </div>
 
-                    {/* Transcription - Left Side */}
-                    <div className="w-1/2">
+                    {/* Transcription - Right Side */}
+                    <div className="flex min-h-0 w-1/2 flex-col">
                         <TranscriptionViewer
                             transcriptionData={transcription.transcription_data}
                             videoPlayerRef={videoPlayerRef}
-                            className="h-full"
+                            className="min-h-0 flex-1"
                             currentTime={currentTime}
                         />
                     </div>

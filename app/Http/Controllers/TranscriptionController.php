@@ -50,7 +50,7 @@ class TranscriptionController extends Controller
 
         return Inertia::render('transcribe-view', [
             'transcription' => $transcription,
-            'videoUrl' => Storage::url($transcription->video_path),
+            'videoUrl' => route('video.stream', ['transcription' => $transcription]),
         ]);
     }
 
